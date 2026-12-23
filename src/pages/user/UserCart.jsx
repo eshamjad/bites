@@ -581,7 +581,7 @@ function UserCart() {
                     <div>
                       {item.image ? (
                         <img
-                          src={`https://gift-bites-production.up.railway.app/uploads/${item.image}`}
+                          src={`https://bites-production-4be62a9f.up.railway.app/uploads/${item.image}`}
                           alt={item.itemName}
                           style={styles.itemImage}
                           onError={(e) => {

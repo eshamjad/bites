@@ -528,7 +528,7 @@ function MenuItemCard({ item, styles, quantity, updateQuantity, addToCart, addin
       <div style={styles.imageContainer}>
         {item.image ? (
           <img
-            src={`https://gift-bites-production.up.railway.app/uploads/${item.image}`}
+            src={`https://bites-production-4be62a9f.up.railway.app/uploads/${item.image}`}
             alt={item.name}
             style={styles.image}
             onError={(e) => { 

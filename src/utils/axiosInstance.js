@@ -2,7 +2,7 @@
 import axios from 'axios';
 
 const axiosInstance = axios.create({
-  baseURL: 'https://gift-bites-production.up.railway.app',
+  baseURL: 'https://bites-production-4be62a9f.up.railway.app',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',

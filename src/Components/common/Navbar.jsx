@@ -194,7 +194,7 @@ function Navbar({ cartCount = 0 }) {
       setLoading(true);
 
       const response = await fetch(
-        "https://gift-bites-production.up.railway.app/api/user/notifications/unread-count",
+        "https://bites-production-4be62a9f.up.railway.app/api/user/notifications/unread-count",
         {
           method: "GET",
           headers: {
@@ -229,7 +229,7 @@ function Navbar({ cartCount = 0 }) {
       if (!token) return;
 
       const response = await fetch(
-        "https://gift-bites-production.up.railway.app/api/user/notifications/mark-all-read",
+        "https://bites-production-4be62a9f.up.railway.app/api/user/notifications/mark-all-read",
         {
           method: "PUT",
           headers: {
