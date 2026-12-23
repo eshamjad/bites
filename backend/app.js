@@ -9,15 +9,28 @@ const fs = require("fs");
 const app = express();
 
 // ========== CORS SETUP FIRST ==========
+// app.use(
+//   cors({
+//     origin: [
+//       "http://localhost:5173", 
+//       "http://localhost:3000",
+//       "https://gift-bites.vercel.app",     // ✅ Vercel frontend
+//       "https://gift-bites.vercel.app", 
+//       "https://gift-bites-git-main.vercel.app" 
+//     ],
+//     credentials: true,
+//   })
+// );
+
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:3000",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173", 
-      "http://localhost:3000",
-      "https://gift-bites.vercel.app",     // ✅ Vercel frontend
-      "https://gift-bites.vercel.app", 
-      "https://gift-bites-git-main.vercel.app" 
-    ],
+    origin: allowedOrigins,
     credentials: true,
   })
 );
@@ -241,7 +254,7 @@ app.get("/api/health", (req, res) => {
 const server = require("http").createServer(app);
 const io = require("socket.io")(server, {
   cors: {
-    origin: ["http://localhost:5173", "http://localhost:3000"],
+    origin: allowedOrigins,
     credentials: true,
   },
 });
