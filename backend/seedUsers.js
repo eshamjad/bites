@@ -23,17 +23,17 @@ async function upsert(Model, email, data) {
 (async () => {
   await mongoose.connect(process.env.MONGO_URI);
 
-  await upsert(User, '231370057@gift.edu.pk', {
-    name: 'Student', email: '231370057@gift.edu.pk',
-    password: '231370057', studentId: '231370057',
-  });
-  await upsert(Staff, 'basement_staff@gmail.com', {
-    name: 'Basement Staff', email: 'basement_staff@gmail.com',
-    password: 'Basement@123', cafeteria: 'Basement Cafe',
-  });
-  await upsert(Admin, 'admin@gmail.com', {
-    name: 'Admin', email: 'admin@gmail.com', password: 'Admin@123',
-  });
+
+  await upsert(Staff, 'foodtruck_staff@gmail.com', {
+    name: 'FoodTruck Staff', email: 'foodtruck_staff@gmail.com',
+    password: 'foodtruck@123', cafeteria: 'Food Truck Cafe',
+  }) 
+  await upsert(Staff, 'quettaCafe_staff@gmail.com', {
+    name: 'Quetta Cafe Staff', email: 'quettaCafe_staff@gmail.com',
+    password: 'quettaCafe@123', cafeteria: 'Quetta Cafe',
+  })
+  ;
+
 
   console.log('Done');
   process.exit(0);
